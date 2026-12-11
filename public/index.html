@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#1f6f4a">
+<title>Diydor</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--g:#1f6f4a;--gl:#e6f3ec;--o:#e8a13a;--ol:#fdf1dc;--b:#2a6fdb;--bl:#e3edfc;--r:#c8453a;--t:#1d2521;--m:#69746e;--l:#dde3df;--bg:#f4f6f5}
+body{margin:0;font:16px/1.35 system-ui,Roboto,Arial,sans-serif;color:var(--t);background:var(--bg);padding-bottom:84px}
+button{font:inherit;border:0;border-radius:12px;padding:12px 16px;background:var(--g);color:#fff;font-weight:600;cursor:pointer}
+button.sec{background:#fff;color:var(--t);border:1px solid var(--l)}
+button.dng{background:var(--r)}
+button.sm{padding:8px 12px;font-size:14px;border-radius:10px}
+button:disabled{opacity:.45}
+input,select{font:inherit;padding:10px 12px;border:1px solid var(--l);border-radius:10px;background:#fff;width:100%}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--g);color:#fff;position:sticky;top:0;z-index:5}
+header b{font-size:18px;flex:1}
+header span{font-size:13px;opacity:.9}
+header button{background:rgba(255,255,255,.18);padding:8px 12px}
+nav{display:flex;gap:6px;padding:8px 10px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--l);position:sticky;top:52px;z-index:4}
+nav button{background:#fff;color:var(--t);border:1px solid var(--l);white-space:nowrap;padding:9px 14px}
+nav button.on{background:var(--g);color:#fff;border-color:var(--g)}
+main{padding:12px;max-width:760px;margin:0 auto}
+h2{margin:6px 0 10px;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(4,1fr)}}
+.tbl{background:#fff;border:2px solid var(--l);border-radius:16px;padding:14px 6px;text-align:center;min-height:86px;cursor:pointer}
+.tbl b{font-size:24px;display:block}
+.tbl small{color:var(--m)}
+.tbl.busy{border-color:var(--o);background:var(--ol)}
+.tbl.ready{border-color:var(--b);background:var(--bl);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(42,111,219,.18)}}
+.card{background:#fff;border:1px solid var(--l);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}
+.row>.grow{flex:1;min-width:0}
+.muted{color:var(--m);font-size:14px}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.b-new{background:var(--ol);color:#9a6209}.b-ready{background:var(--bl);color:var(--b)}.b-served{background:var(--gl);color:var(--g)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:6px 0 10px}
+.chips button{background:#fff;color:var(--t);border:1px solid var(--l);padding:8px 13px;white-space:nowrap;font-size:14px}
+.chips button.on{background:var(--g);color:#fff}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:40px;height:40px;padding:0;font-size:22px;border-radius:10px}
+.step b{min-width:26px;text-align:center;font-size:18px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--l);padding:10px 12px;display:flex;gap:10px;z-index:6}
+.bar button{flex:1;padding:15px}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:700;padding:8px 0}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.kpi div{background:#fff;border:1px solid var(--l);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:20px}
+.login{max-width:320px;margin:8vh auto;padding:0 18px;text-align:center}
+.login h1{color:var(--g);margin:0 0 4px}
+.dots{font-size:34px;letter-spacing:10px;height:46px;margin:10px 0}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{background:#fff;color:var(--t);border:1px solid var(--l);font-size:24px;padding:16px}
+.err{color:var(--r);min-height:22px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal>div{background:#fff;border-radius:16px;padding:16px;max-width:360px;width:100%;max-height:92vh;overflow:auto}
+#receipt{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+#receipt .c{text-align:center}#receipt .ln{display:flex;justify-content:space-between;gap:8px}
+#receipt hr{border:0;border-top:1px dashed #000;margin:6px 0}
+.mrow{display:grid;grid-template-columns:1.6fr 1.2fr .8fr auto auto;gap:6px;align-items:center;margin-bottom:8px}
+.urow{display:grid;grid-template-columns:1.4fr .7fr 1fr auto auto;gap:6px;align-items:center;margin-bottom:8px}
+@media(max-width:520px){.mrow,.urow{grid-template-columns:1fr 1fr;}}
+@media print{body>*:not(.modal){display:none!important}.modal{position:static;background:none;padding:0}.modal>div{max-width:none;padding:0}.noprint{display:none!important}}
+</style>
+<script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => Math.round(n).toLocaleString('ru-RU').replace(/ /g, ' ') + " so'm";
+const ROLE = { admin: 'Administrator', waiter: 'Ofitsiant', cashier: 'Kassir', kitchen: 'Oshpaz' };
+const ST = { new: 'Yangi', ready: 'Tayyor', served: 'Berildi' };
+const S = { token: localStorage.getItem('token'), me: null, cafe: 'Diydor', tables: 0, service: 0, menu: [], orders: [], users: [] };
+const UI = { tab: null, table: null, cart: {}, cat: null, bill: null, discount: 0, method: 'cash', pin: '', err: '', modal: null, repDate: null, rep: null, dirty: false };
+
+async function api(path, body) {
+  const opts = { method: body === undefined ? 'GET' : 'POST',
+    headers: { 'Content-Type': 'application/json' } };
+  if (S.token) opts.headers['x-auth-token'] = S.token;
+  if (body !== undefined) opts.body = JSON.stringify(body);
+  const response = await fetch(path, opts);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const e = new Error(data.error || 'Server bilan aloqa xatosi');
+    e.status = response.status;
+    if (e.status === 401 && S.token) logout();
+    throw e;
+  }
+  return data;
+}
+const act = async (fn) => { try { await fn(); } catch (e) { alert(e.message); } };
+
+function logout() { localStorage.removeItem('token'); Object.assign(S, { token: null, me: null }); Object.assign(UI, { tab: null, table: null, cart: {}, bill: null, pin: '', err: '' }); if (es) es.close(); es = null; render(); }
+
+let es = null, lastNew = -1;
+function connect() {
+  if (es || typeof io !== 'function') return;
+  es = io();
+  es.on('connect', () => refresh());
+  es.on('data-change', () => refresh());
+  es.on('connect_error', () => console.warn('Serverga ulanish qayta urinilmoqda...'));
+}
+async function refresh() {
+  if (!S.token) return;
+  try {
+    const st = await api('/api/state'); Object.assign(S, st);
+    const n = S.orders.reduce((c, o) => c + o.items.filter(i => i.status === 'new' && !i.cancelled).length, 0);
+    if (S.me.role === 'kitchen' && lastNew >= 0 && n > lastNew) beep();
+    lastNew = n;
+    if (!UI.tab) UI.tab = tabsFor(S.me.role)[0][0];
+    const a = document.activeElement;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'SELECT')) UI.dirty = true; else render();
+  } catch (e) {}
+}
+document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (UI.dirty && !(a && (a.tagName === 'INPUT' || a.tagName === 'SELECT'))) { UI.dirty = false; render(); } }, 150));
+setInterval(() => { if (S.token) refresh(); }, 15000);
+function beep() { try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(); o.connect(c.destination); o.frequency.value = 880; o.start(); o.stop(c.currentTime + .25); } catch {} }
+
+function tabsFor(role) {
+  const T = { tables: ['tables', 'Stollar'], kitchen: ['kitchen', 'Oshxona'], cash: ['cash', 'Kassa'], report: ['report', 'Hisobot'], menu: ['menu', 'Menyu'], users: ['users', 'Xodimlar'] };
+  return { waiter: [T.tables], cashier: [T.cash, T.report], kitchen: [T.kitchen], admin: [T.tables, T.cash, T.kitchen, T.report, T.menu, T.users] }[role];
+}
+
+function render() {
+  const app = $('#app');
+  if (!S.token) {
+    app.innerHTML = `<div class="login"><h1>Diydor</h1><div class="muted">PIN-kodni kiriting · markaziy server</div><div class="dots">${'●'.repeat(UI.pin.length) || '&nbsp;'}</div><div class="err">${esc(UI.err)}</div>
+    <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n => `<button data-a="pin" data-v="${n}">${n}</button>`).join('')}<button data-a="pinx" class="sec">⌫</button><button data-a="pin" data-v="0">0</button><button data-a="pinok">OK</button></div></div>`;
+    return;
+  }
+  if (!S.me) { app.innerHTML = '<main class="muted">Yuklanmoqda…</main>'; return; }
+  const tabs = tabsFor(S.me.role);
+  const views = { tables: vTables, kitchen: vKitchen, cash: vCash, report: vReport, menu: vMenu, users: vUsers };
+  app.innerHTML = `<header><b>${esc(S.cafe)}</b><span>${esc(S.me.name)} · ${ROLE[S.me.role]}</span><button data-a="logout">Chiqish</button></header>
+  ${tabs.length > 1 ? `<nav>${tabs.map(([k, n]) => `<button data-a="tab" data-v="${k}" class="${UI.tab === k ? 'on' : ''}">${n}</button>`).join('')}</nav>` : ''}
+  <main>${(views[UI.tab] || vTables)()}</main>${UI.modal || ''}`;
+}
+
+// ---------- ofitsiant: stollar ----------
+function vTables() {
+  if (UI.table) return vTable();
+  let h = '<h2>Stollar</h2><div class="grid">';
+  for (let n = 1; n <= S.tables; n++) {
+    const o = S.orders.find(x => x.table === n), live = o && o.items.filter(i => !i.cancelled);
+    const ready = live && live.some(i => i.status === 'ready');
+    h += `<div class="tbl ${o ? (ready ? 'ready' : 'busy') : ''}" data-a="table" data-v="${n}"><b>${n}</b><small>${o ? (ready ? 'Taom tayyor!' : money(o.total)) : 'Bo\'sh'}</small></div>`;
+  }
+  return h + '</div>';
+}
+function vTable() {
+  const n = UI.table, o = S.orders.find(x => x.table === n);
+  const cats = [...new Set(S.menu.map(m => m.category))];
+  if (!UI.cat || !cats.includes(UI.cat)) UI.cat = cats[0];
+  const cart = Object.entries(UI.cart), cnt = cart.reduce((s, [, c]) => s + c.qty, 0), sum = cart.reduce((s, [id, c]) => s + c.qty * S.menu.find(m => m.id == id).price, 0);
+  let h = `<div class="row"><button class="sec sm" data-a="back">← Stollar</button><h2 style="margin:0">Stol ${n}</h2></div>`;
+  if (o) {
+    h += `<div class="card" style="margin-top:10px"><b>Buyurtma</b>`;
+    for (const i of o.items.filter(i => !i.cancelled)) h += `<div class="row" style="padding:7px 0;border-top:1px solid var(--l)"><div class="grow">${esc(i.name)} × ${i.qty}${i.note ? `<div class="muted">✎ ${esc(i.note)}</div>` : ''}</div><span class="badge b-${i.status}">${ST[i.status]}</span>${i.status === 'ready' ? `<button class="sm" data-a="served" data-o="${o.id}" data-v="${i.id}">Berildi</button>` : ''}${S.me.role === 'admin' ? `<button class="sm dng" data-a="cancel" data-o="${o.id}" data-v="${i.id}">✕</button>` : ''}</div>`;
+    h += `<div class="total"><span>Jami</span><span>${money(o.total)}</span></div></div>`;
+  }
+  h += `<h2>Taom qo'shish</h2><div class="chips">${cats.map(c => `<button data-a="cat" data-v="${esc(c)}" class="${c === UI.cat ? 'on' : ''}">${esc(c)}</button>`).join('')}</div>`;
+  for (const m of S.menu.filter(m => m.category === UI.cat)) {
+    const c = UI.cart[m.id];
+    h += `<div class="card row"><div class="grow"><b>${esc(m.name)}</b><div class="muted">${money(m.price)}</div>${c ? `<button class="sec sm" style="margin-top:6px" data-a="note" data-v="${m.id}">${c.note ? '✎ ' + esc(c.note) : '✎ Izoh'}</button>` : ''}</div>
+    <div class="step"><button class="sec" data-a="dec" data-v="${m.id}">−</button><b>${c ? c.qty : 0}</b><button data-a="inc" data-v="${m.id}">+</button></div></div>`;
+  }
+  h += `<div class="bar"><button class="sec" data-a="clear" ${cnt ? '' : 'disabled'}>Tozalash</button><button data-a="send" ${cnt ? '' : 'disabled'} style="flex:2">Yuborish${cnt ? ` · ${cnt} ta · ${money(sum)}` : ''}</button></div>`;
+  return h;
+}
+
+// ---------- oshxona ----------
+function vKitchen() {
+  const list = S.orders.map(o => ({ o, items: o.items.filter(i => i.status === 'new' && !i.cancelled) })).filter(x => x.items.length).sort((a, b) => a.items[0].ts - b.items[0].ts);
+  if (!list.length) return '<h2>Oshxona</h2><div class="card muted">Yangi buyurtma yo\'q</div>';
+  return '<h2>Oshxona</h2>' + list.map(({ o, items }) => `<div class="card"><div class="row"><b style="font-size:20px" class="grow">Stol ${o.table}</b><span class="muted">${esc(o.waiter)} · ${Math.max(0, Math.round((Date.now() - items[0].ts) / 60000))} daq.</span></div>` +
+    items.map(i => `<div class="row" style="padding:8px 0;border-top:1px solid var(--l)"><div class="grow"><b>${esc(i.name)} × ${i.qty}</b>${i.note ? `<div class="muted">✎ ${esc(i.note)}</div>` : ''}</div><button data-a="ready" data-o="${o.id}" data-v="${i.id}">Tayyor</button></div>`).join('') + '</div>').join('');
+}
+
+// ---------- kassa ----------
+function billCalc(o, disc) { const sub = o.items.filter(i => !i.cancelled).reduce((s, i) => s + i.price * i.qty, 0); return { sub, total: Math.round(sub * (1 - disc / 100) * (1 + S.service / 100)) }; }
+function vCash() {
+  if (UI.bill) {
+    const o = S.orders.find(x => x.id === UI.bill);
+    if (!o) { UI.bill = null; return vCash(); }
+    const { sub, total } = billCalc(o, UI.discount);
+    return `<div class="row"><button class="sec sm" data-a="billback">← Orqaga</button><h2 style="margin:0">Stol ${o.table} hisobi</h2></div><div class="card" style="margin-top:10px">` +
+      o.items.filter(i => !i.cancelled).map(i => `<div class="row" style="padding:5px 0"><div class="grow">${esc(i.name)} × ${i.qty}</div><div>${money(i.price * i.qty)}</div></div>`).join('') +
+      `<div class="row" style="border-top:1px solid var(--l);padding-top:8px"><div class="grow">Summa</div><div>${money(sub)}</div></div>
+      ${S.service ? `<div class="row"><div class="grow">Xizmat haqi</div><div>${S.service}%</div></div>` : ''}
+      <div class="row" style="margin:8px 0"><div class="grow">Chegirma, %</div><input id="disc" type="number" inputmode="numeric" min="0" max="100" value="${UI.discount}" style="width:90px"></div>
+      <div class="total"><span>To'lash</span><span id="tot">${money(total)}</span></div>
+      <div class="row"><button class="${UI.method === 'cash' ? '' : 'sec'}" style="flex:1" data-a="method" data-v="cash">Naqd</button><button class="${UI.method === 'card' ? '' : 'sec'}" style="flex:1" data-a="method" data-v="card">Karta</button></div></div>
+      <div class="bar"><button data-a="pay" data-v="${o.id}">To'landi · chek chiqarish</button></div>`;
+  }
+  if (!S.orders.length) return '<h2>Kassa</h2><div class="card muted">Ochiq hisoblar yo\'q</div>';
+  return '<h2>Ochiq hisoblar</h2>' + [...S.orders].sort((a, b) => a.table - b.table).map(o => `<div class="card row" data-a="openbill" data-v="${o.id}" style="cursor:pointer"><div class="grow"><b style="font-size:20px">Stol ${o.table}</b><div class="muted">${esc(o.waiter)} · ${o.items.filter(i => !i.cancelled).length} ta taom</div></div><b>${money(o.total)}</b></div>`).join('');
+}
+function receipt(o) {
+  const d = new Date(o.paidAt || Date.now()), pad = n => String(n).padStart(2, '0');
+  const items = o.items.filter(i => !i.cancelled);
+  return `<div class="modal"><div><div id="receipt"><div class="c"><b style="font-size:16px">${esc(S.cafe)}</b><br>Chek № ${o.id}<br>${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}</div><hr>
+  <div>Stol ${o.table} · ${esc(o.waiter || '')}</div><hr>
+  ${items.map(i => `<div>${esc(i.name)}</div><div class="ln"><span>${i.qty} × ${money(i.price)}</span><span>${money(i.qty * i.price)}</span></div>`).join('')}<hr>
+  <div class="ln"><span>Summa</span><span>${money(o.subtotal)}</span></div>
+  ${o.discount ? `<div class="ln"><span>Chegirma</span><span>${o.discount}%</span></div>` : ''}${o.service ? `<div class="ln"><span>Xizmat haqi</span><span>${o.service}%</span></div>` : ''}
+  <div class="ln"><b>JAMI</b><b>${money(o.total)}</b></div><div>To'lov: ${o.method === 'card' ? 'Karta' : 'Naqd'}</div><hr><div class="c">Rahmat! Yana kutamiz.</div></div>
+  <div class="row noprint" style="margin-top:14px"><button class="sec" style="flex:1" data-a="closemodal">Yopish</button><button style="flex:1" onclick="window.print()">Chop etish</button></div></div></div>`;
+}
+
+// ---------- hisobot ----------
+const dayStart = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).getTime(); };
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+async function loadReport() { const s = dayStart(UI.repDate); UI.rep = await api(`/api/report?from=${s}&to=${s + 864e5}`); render(); }
+function vReport() {
+  if (!UI.repDate) UI.repDate = todayStr();
+  if (!UI.rep) { loadReport().catch(() => {}); return '<h2>Hisobot</h2><div class="muted">Yuklanmoqda…</div>'; }
+  const r = UI.rep;
+  return `<h2>Hisobot</h2><input type="date" id="repdate" value="${UI.repDate}" style="margin-bottom:10px">
+  <div class="kpi"><div>Tushum<b>${money(r.total)}</b></div><div>Cheklar soni<b>${r.count}</b></div><div>Naqd<b>${money(r.cash)}</b></div><div>Karta<b>${money(r.card)}</b></div></div>
+  ${r.top.length ? `<div class="card"><b>Eng ko'p sotilgan</b>${r.top.map(([n, q]) => `<div class="row"><div class="grow">${esc(n)}</div><b>${q}</b></div>`).join('')}</div>` : ''}
+  <div class="card"><b>Cheklar</b>${r.orders.map(o => `<div class="row" data-a="reprint" data-v="${o.id}" style="padding:8px 0;border-top:1px solid var(--l);cursor:pointer"><div class="grow">№${o.id} · Stol ${o.table}<div class="muted">${new Date(o.paidAt).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })} · ${o.method === 'card' ? 'Karta' : 'Naqd'}</div></div><b>${money(o.total)}</b></div>`).join('') || '<div class="muted">Chek yo\'q</div>'}</div>`;
+}
+
+// ---------- administrator ----------
+function vMenu() {
+  const cats = [...new Set(S.menu.map(m => m.category))];
+  return `<h2>Sozlamalar</h2><div class="card"><div class="muted">Kafe nomi</div><input id="s-cafe" value="${esc(S.cafe)}"><div class="row" style="margin-top:8px"><div class="grow"><div class="muted">Stollar soni</div><input id="s-tables" type="number" inputmode="numeric" value="${S.tables}"></div><div class="grow"><div class="muted">Xizmat haqi, %</div><input id="s-service" type="number" inputmode="numeric" value="${S.service}"></div></div><button style="margin-top:10px;width:100%" data-a="savesettings">Saqlash</button></div>
+  <h2>Menyu</h2><datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+  ${S.menu.map(m => `<div class="card"><div class="mrow" data-row="${m.id}"><input class="f-name" value="${esc(m.name)}"><input class="f-cat" list="cats" value="${esc(m.category)}"><input class="f-price" type="number" inputmode="numeric" value="${m.price}"><button class="sm" data-a="savemenu" data-v="${m.id}">✓</button><button class="sm dng" data-a="delmenu" data-v="${m.id}">✕</button></div><label class="muted"><input type="checkbox" class="f-active" style="width:auto" ${m.active ? 'checked' : ''}> Menyuda ko'rinadi</label></div>`).join('')}
+  <div class="card"><b>Yangi taom</b><div class="mrow" data-row="new" style="margin-top:8px"><input class="f-name" placeholder="Nomi"><input class="f-cat" list="cats" placeholder="Bo'lim"><input class="f-price" type="number" inputmode="numeric" placeholder="Narxi"><button class="sm" data-a="savemenu" data-v="new">＋</button></div></div>`;
+}
+function vUsers() {
+  const sel = r => Object.entries(ROLE).map(([k, v]) => `<option value="${k}" ${k === r ? 'selected' : ''}>${v}</option>`).join('');
+  return `<h2>Xodimlar</h2><div class="muted" style="margin-bottom:8px">Har bir xodim 4 xonali PIN bilan kiradi. Boshlang'ich PIN-larni almashtiring!</div>
+  ${S.users.map(u => `<div class="urow" data-row="${u.id}"><input class="f-name" value="${esc(u.name)}"><input class="f-pin" inputmode="numeric" maxlength="4" value="${esc(u.pin)}"><select class="f-role">${sel(u.role)}</select><button class="sm" data-a="saveuser" data-v="${u.id}">✓</button><button class="sm dng" data-a="deluser" data-v="${u.id}">✕</button></div>`).join('')}
+  <div class="card"><b>Yangi xodim</b><div class="urow" data-row="new" style="margin-top:8px"><input class="f-name" placeholder="Ism"><input class="f-pin" inputmode="numeric" maxlength="4" placeholder="PIN"><select class="f-role">${sel('waiter')}</select><button class="sm" data-a="saveuser" data-v="new">＋</button></div></div>`;
+}
+const rowVal = (id, c) => document.querySelector(`[data-row="${id}"] .${c}`);
+
+// ---------- hodisalar ----------
+document.addEventListener('input', e => { if (e.target.id === 'disc') { UI.discount = Math.min(100, Math.max(0, Number(e.target.value) || 0)); const o = S.orders.find(x => x.id === UI.bill); if (o) $('#tot').textContent = money(billCalc(o, UI.discount).total); } });
+document.addEventListener('change', e => { if (e.target.id === 'repdate') { UI.repDate = e.target.value; UI.rep = null; render(); } });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a, v = el.dataset.v, oid = Number(el.dataset.o);
+  act(async () => {
+    switch (a) {
+      case 'pin': if (UI.pin.length < 4) UI.pin += v; UI.err = ''; render(); if (UI.pin.length === 4) return doLogin(); return;
+      case 'pinx': UI.pin = UI.pin.slice(0, -1); return render();
+      case 'pinok': return doLogin();
+      case 'logout': return logout();
+      case 'tab': UI.tab = v; UI.table = null; UI.bill = null; UI.rep = null; return render();
+      case 'table': UI.table = Number(v); UI.cart = {}; return render();
+      case 'back': UI.table = null; UI.cart = {}; return render();
+      case 'cat': UI.cat = v; return render();
+      case 'inc': { const c = UI.cart[v] || (UI.cart[v] = { qty: 0, note: '' }); c.qty++; return render(); }
+      case 'dec': { const c = UI.cart[v]; if (c) { c.qty--; if (c.qty <= 0) delete UI.cart[v]; } return render(); }
+      case 'note': { const t = prompt('Izoh (masalan: achchiqsiz)', UI.cart[v].note); if (t !== null) UI.cart[v].note = t; return render(); }
+      case 'clear': UI.cart = {}; return render();
+      case 'send': {
+        const items = Object.entries(UI.cart).map(([id, c]) => ({ menuId: Number(id), qty: c.qty, note: c.note }));
+        await api('/api/order', { table: UI.table, items }); UI.cart = {}; UI.table = null; return refresh();
+      }
+      case 'served': await api('/api/item', { orderId: oid, itemId: Number(v), status: 'served' }); return refresh();
+      case 'ready': await api('/api/item', { orderId: oid, itemId: Number(v), status: 'ready' }); return refresh();
+      case 'cancel': if (confirm('Taom bekor qilinsinmi?')) { await api('/api/item', { orderId: oid, itemId: Number(v), status: 'cancel' }); refresh(); } return;
+      case 'openbill': UI.bill = Number(v); UI.discount = 0; UI.method = 'cash'; return render();
+      case 'billback': UI.bill = null; return render();
+      case 'method': UI.method = v; return render();
+      case 'pay': { const o = await api('/api/pay', { orderId: Number(v), method: UI.method, discount: UI.discount }); UI.bill = null; UI.rep = null; UI.modal = receipt(o); await refresh(); return render(); }
+      case 'reprint': { const o = UI.rep.orders.find(x => x.id === Number(v)); UI.modal = receipt(o); return render(); }
+      case 'closemodal': UI.modal = null; return render();
+      case 'savesettings': await api('/api/admin/settings', { cafe: $('#s-cafe').value, tables: $('#s-tables').value, service: $('#s-service').value }); return refresh();
+      case 'savemenu': {
+        const id = v === 'new' ? undefined : Number(v), act2 = rowVal(v, 'f-active');
+        await api('/api/admin/menu', { id, name: rowVal(v, 'f-name').value, category: rowVal(v, 'f-cat').value, price: rowVal(v, 'f-price').value, active: v === 'new' ? true : act2.checked }); return refresh();
+      }
+      case 'delmenu': if (confirm('Taom o\'chirilsinmi?')) { await api('/api/admin/menu-delete', { id: Number(v) }); refresh(); } return;
+      case 'saveuser': await api('/api/admin/user', { id: v === 'new' ? undefined : Number(v), name: rowVal(v, 'f-name').value, pin: rowVal(v, 'f-pin').value, role: rowVal(v, 'f-role').value }); return refresh();
+      case 'deluser': if (confirm('Xodim o\'chirilsinmi?')) { await api('/api/admin/user-delete', { id: Number(v) }); refresh(); } return;
+    }
+  });
+});
+async function doLogin() {
+  try {
+    const r = await api('/api/login', { pin: UI.pin }); S.token = r.token; localStorage.setItem('token', r.token); UI.pin = ''; UI.err = '';
+    connect(); await refresh();
+  } catch (e) { UI.pin = ''; UI.err = e.message; render(); }
+}
+render();
+if (S.token) { connect(); refresh(); }
+</script>
+</body>
+</html>

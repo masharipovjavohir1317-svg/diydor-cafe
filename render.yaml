@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: diydor-cafe
+    runtime: node
+    region: frankfurt
+    plan: 0.5c-512mb
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    numInstances: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DIYDOR_DATA_DIR
+        value: /var/data
+      - key: ADMIN_PIN
+        sync: false
+    disk:
+      name: diydor-data
+      mountPath: /var/data
+      sizeGB: 1
