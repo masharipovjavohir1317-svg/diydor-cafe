@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#1f6f4a">
-<title>Diydor</title>
+<title>DIYDOR CAFE</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--g:#1f6f4a;--gl:#e6f3ec;--o:#e8a13a;--ol:#fdf1dc;--b:#2a6fdb;--bl:#e3edfc;--r:#c8453a;--t:#1d2521;--m:#69746e;--l:#dde3df;--bg:#f4f6f5}
@@ -78,7 +78,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const money = n => Math.round(n).toLocaleString('ru-RU').replace(/ /g, ' ') + " so'm";
 const ROLE = { admin: 'Administrator', waiter: 'Ofitsiant', cashier: 'Kassir', kitchen: 'Oshpaz' };
 const ST = { new: 'Yangi', ready: 'Tayyor', served: 'Berildi' };
-const S = { token: localStorage.getItem('token'), me: null, cafe: 'Diydor', tables: 0, service: 0, menu: [], orders: [], users: [] };
+const S = { token: localStorage.getItem('token'), me: null, cafe: 'DIYDOR CAFE', tables: 0, service: 0, menu: [], orders: [], users: [] };
 const UI = { tab: null, table: null, cart: {}, cat: null, bill: null, discount: 0, method: 'cash', pin: '', err: '', modal: null, repDate: null, rep: null, dirty: false };
 
 async function api(path, body) {
@@ -132,7 +132,7 @@ function tabsFor(role) {
 function render() {
   const app = $('#app');
   if (!S.token) {
-    app.innerHTML = `<div class="login"><h1>Diydor</h1><div class="muted">PIN-kodni kiriting · markaziy server</div><div class="dots">${'●'.repeat(UI.pin.length) || '&nbsp;'}</div><div class="err">${esc(UI.err)}</div>
+    app.innerHTML = `<div class="login"><h1>DIYDOR CAFE</h1><div class="muted">PIN-kodni kiriting · markaziy server</div><div class="dots">${'●'.repeat(UI.pin.length) || '&nbsp;'}</div><div class="err">${esc(UI.err)}</div>
     <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n => `<button data-a="pin" data-v="${n}">${n}</button>`).join('')}<button data-a="pinx" class="sec">⌫</button><button data-a="pin" data-v="0">0</button><button data-a="pinok">OK</button></div></div>`;
     return;
   }
